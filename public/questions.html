@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>filedunderwhat questions</title>
+<meta name="description" content="Running filedunderwhat, reading its output, getting a key, and what the 403 means.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sheet">
+
+<header class="masthead">
+  <a class="wordmark" href="mechanism.html">filed<span>under</span>what</a>
+  <h1>Questions</h1>
+  <p class="standfirst">Running it, reading it, and the two errors everybody hits first.</p>
+</header>
+
+<main>
+
+<section>
+  <h2>Running it</h2>
+  <dl class="qa">
+
+    <dt>What do I need?</dt>
+    <dd><p>Python 3.8 or newer, and nothing else. There are no dependencies to install: the
+    program uses only the standard library.</p></dd>
+
+    <dt>How do I try it without a key?</dt>
+    <dd><p><code>python filedunderwhat.py candle</code>. That runs on data frozen on
+    20 August 2026 and makes no network connection. <code>poster</code> also works; those
+    are the two searches the sample covers.</p></dd>
+
+    <dt>How do I run a real search?</dt>
+    <dd><p>Set your key and add <code>--live</code>:</p>
+    <div class="sample">export ETSY_API_KEY=&quot;keystring:shared_secret&quot;
+python filedunderwhat.py teapot --live</div>
+    <p>On Windows, <code>set ETSY_API_KEY=keystring:shared_secret</code>.</p></dd>
+
+    <dt>Where do I get a key?</dt>
+    <dd><p>Register an application at Etsy's developer site. You need the plain application
+    key; there is no OAuth flow, no callback URL and no consent screen, because both
+    endpoints this reads are public.</p></dd>
+
+  </dl>
+</section>
+
+<section>
+  <h2>When it will not run</h2>
+  <dl class="qa">
+
+    <dt>I get HTTP 403 and my key is definitely correct.</dt>
+    <dd><p>Then it is almost certainly only half of your key. The <code>x-api-key</code>
+    header must be the keystring <em>and</em> the shared secret, joined by a colon:
+    <code>keystring:shared_secret</code>. Sending the keystring alone returns
+    <code>403 &ldquo;Shared secret is required in x-api-key header.&rdquo;</code>, which
+    reads exactly like a revoked key and sends you looking in the wrong place. The program
+    checks for the colon before it calls anything, to save you the trip.</p></dd>
+
+    <dt>I get HTTP 429.</dt>
+    <dd><p>You are over the rate limit &mdash; 5 requests a second, 5,000 a day on an
+    ordinary key. One search is two requests, so this only happens if something is calling
+    in a loop. Wait and try again.</p></dd>
+
+    <dt>The titles come out as mojibake.</dt>
+    <dd><p>Your terminal is not on UTF-8. The program sets its own output encoding, so this
+    is the terminal rather than the program; on Windows, <code>chcp 65001</code> fixes
+    it. Roughly one title in ten contains a character outside ASCII.</p></dd>
+
+  </dl>
+</section>
+
+<section>
+  <h2>Reading the output</h2>
+  <dl class="qa">
+
+    <dt>What is a &ldquo;department&rdquo;?</dt>
+    <dd><p>The top level of Etsy's category tree &mdash; Home &amp; Living, Jewelry, Craft
+    Supplies &amp; Tools, and twelve more. Every category sits under exactly one of
+    them.</p></dd>
+
+    <dt>What does &ldquo;filed outside&rdquo; mean?</dt>
+    <dd><p>Those results are in a different department from the one holding most of the
+    search. That is all it means. It is a description of the distribution, not a complaint:
+    the seller chose that category for their own item, from a fixed list, and this program
+    has never seen the item and has no idea what the right answer would be.</p></dd>
+
+    <dt>Why does it sometimes not show that section at all?</dt>
+    <dd><p>Because there is no majority to be outside of. If the leading department holds
+    less than half the results, the search is genuinely split &mdash; &ldquo;poster&rdquo;
+    was 49% Art &amp; Collectibles against 40% Home &amp; Living &mdash; and calling one half
+    the odd one out would be inventing a story. It ranks them and says so.</p></dd>
+
+    <dt>What is &ldquo;not in this copy of the tree&rdquo;?</dt>
+    <dd><p>A listing whose <code>taxonomy_id</code> is not in the category tree the program
+    is holding, usually because the tree is older than the category. The row is kept and
+    counted with its id shown, rather than dropped &mdash; dropping it would quietly shrink
+    every total on the page.</p></dd>
+
+    <dt>Only 100 results? I can see thousands.</dt>
+    <dd><p>100 is Etsy's maximum for one page; asking for 200 is an error. Use
+    <code>--pages 3</code> for more, at one extra request each. It buys less than you would
+    think: for &ldquo;mug&rdquo;, page one found 24 categories and three pages found 35.</p></dd>
+
+    <dt>Can I see every result filed outside the leader, not just twelve?</dt>
+    <dd><p>Yes: <code>--all</code>.</p></dd>
+
+  </dl>
+</section>
+
+<section>
+  <h2>The tool itself</h2>
+  <dl class="qa">
+
+    <dt>Does it change anything on Etsy?</dt>
+    <dd><p>No. It holds no OAuth token and no permission over any shop, so it could not
+    write anything if it were asked to. Both endpoints it reads are public.</p></dd>
+
+    <dt>Can I filter a search to one category?</dt>
+    <dd><p>Etsy's API accepts a <code>taxonomy_id</code> parameter on search, but it takes
+    <em>buyer</em> tree ids while listings carry <em>seller</em> tree ids, and a seller-only
+    id is accepted and then silently ignored &mdash; the search comes back exactly as if no
+    filter had been sent. This program never uses it, and groups the results itself instead.
+    The measurements are on the <a href="mechanism.html">mechanism page</a>.</p></dd>
+
+    <dt>Why does it never say a listing is in the wrong category?</dt>
+    <dd><p>Because it would have no basis for it. Reading the actual minority results makes
+    the point: shower curtain rings under &ldquo;ring&rdquo;, yarn and knitting patterns
+    under &ldquo;scarf&rdquo;, a download under &ldquo;poster&rdquo;. Every one is filed
+    sensibly. What is useful is that the results page never shows you which is which.</p></dd>
+
+  </dl>
+</section>
+
+</main>
+</div>
+<nav><a href="mechanism.html">How it reads</a><a href="nothing-kept.html">What it keeps</a><a href="conditions.html">Conditions</a><a href="questions.html">Questions</a></nav>
+<footer>The term &ldquo;Etsy&rdquo; is a trademark of Etsy, Inc. This application uses the Etsy API but is not endorsed or certified by Etsy, Inc.</footer>
+</body>
+</html>

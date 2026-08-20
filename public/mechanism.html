@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How filedunderwhat reads a search</title>
+<meta name="description" content="Every Etsy listing carries the category its seller filed it under. This reads that number back and shows where a search's results actually sit.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sheet">
+
+<header class="masthead">
+  <a class="wordmark" href="mechanism.html">filed<span>under</span>what</a>
+  <h1>What Etsy thinks the things in your search results are</h1>
+  <p class="standfirst">A search matches words. Categories are chosen by sellers. The
+  results page never shows you the second thing, so this does.</p>
+</header>
+
+<main>
+
+<section>
+  <h2>The number every listing carries</h2>
+  <p>When someone lists an item on Etsy they must file it in exactly one category,
+  picked from a fixed tree of <strong>3,065</strong> of them. The choice is stored on the
+  listing as <code>taxonomy_id</code>, and Etsy publishes the whole tree, so the number can
+  be read back as a path: <span class="path">Home &rsaquo; Kitchen &amp; Dining &rsaquo;
+  Drink &amp; Barware &rsaquo; Drinkware &rsaquo; Mugs</span>.</p>
+
+  <p>A search does not work that way. It matches the words in a title, so a single search
+  returns things filed in many different places at once &mdash; and the results page shows
+  you a grid of pictures and prices with no hint of which is which. This tool reads a
+  search, resolves every <code>taxonomy_id</code> in it, and prints the answer.</p>
+
+  <div class="sample"><i>filedunderwhat   &ldquo;candle&rdquo;   100 of 1,557,088 active listings</i>
+
+<b>WHERE ETSY HAS THEM FILED</b>
+
+  Home &amp; Living                   66   66%  ██████████████████████············
+  Craft Supplies &amp; Tools          12   12%  ████······························
+  Paper &amp; Party Supplies           9    9%  ███·······························
+  Weddings                         5    5%  ██································
+  Art &amp; Collectibles               3    3%  █·································
+
+  Home &amp; Living holds 66% of the 100 results read.</div>
+</section>
+
+<section>
+  <h2>What a search actually looks like</h2>
+  <p>On 20 August 2026 we read six ordinary searches, 100 results each, and resolved all
+  600 categories. The spread is not a rounding error:</p>
+
+  <div class="wide">
+  <table class="figures">
+    <caption>Six searches, 100 results each, measured 2026-08-20</caption>
+    <thead>
+      <tr><th>Search</th><th>Distinct categories</th><th>Departments</th>
+          <th>Largest category</th><th>Largest department</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>mug</td><td class="n">24</td><td class="n">8</td><td class="n">68%</td><td class="n">83%</td></tr>
+      <tr><td>ring</td><td class="n">36</td><td class="n">9</td><td class="n">26%</td><td class="n">74%</td></tr>
+      <tr><td>poster</td><td class="n">16</td><td class="n">7</td><td class="n">36%</td><td class="n">49%</td></tr>
+      <tr><td>candle</td><td class="n">46</td><td class="n">8</td><td class="n">14%</td><td class="n">67%</td></tr>
+      <tr><td>scarf</td><td class="n">23</td><td class="n">8</td><td class="n">31%</td><td class="n">70%</td></tr>
+      <tr><td>lamp</td><td class="n">33</td><td class="n">6</td><td class="n">19%</td><td class="n">91%</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p>A hundred results for &ldquo;candle&rdquo; came back in <strong>46</strong> different
+  categories, the biggest holding <strong>14%</strong> of them. Across all 600 listings there
+  were <strong>143</strong> distinct categories in <strong>12</strong> departments, and
+  between <strong>7%</strong> and <strong>32%</strong> of each search sat in a category
+  holding exactly one result.</p>
+</section>
+
+<section>
+  <h2>Being honest about the odd ones</h2>
+  <p>It would be easy to present the minority categories as mistakes. They are not, and
+  reading them makes that obvious. Most are one of three ordinary things:</p>
+
+  <ul>
+    <li><strong>The same word, a different object.</strong> &ldquo;ring&rdquo; returns
+    shower curtain rings and a Lord of the Rings wall plaque; &ldquo;lamp&rdquo; returns
+    lampwork glass pendants.</li>
+    <li><strong>The thing, or the means to make it.</strong> &ldquo;scarf&rdquo; returns
+    scarves, and also the yarn and the knitting pattern.</li>
+    <li><strong>A file rather than an object.</strong> A third of the
+    &ldquo;poster&rdquo; results are filed under <span class="path">Prints &rsaquo; Digital
+    Prints</span> &mdash; a download, not something posted to you.</li>
+  </ul>
+
+  <p>None of that is filed wrongly. A pattern for a scarf genuinely is a craft supply. The
+  useful part is not that anything is out of place, it is that <em>you cannot see any of it
+  from the results page</em>, and the difference between a candle and a mould for making
+  candles matters before you click, not after.</p>
+
+  <div class="pull">
+    <p>So this app has no verdict to give. It shows the category the seller chose, counts
+    how the search divides up, and stops there. It has never seen the item, and it does not
+    know what the right category would have been.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Two trees, and which one is right</h2>
+  <p>Etsy publishes the categories twice, at <code>/buyer-taxonomy/nodes</code> and
+  <code>/seller-taxonomy/nodes</code>. They look alike and they are not the same, which is
+  the one thing here worth getting right &mdash; resolve against the wrong one and every
+  name printed could be missing.</p>
+
+  <div class="wide">
+  <table class="figures">
+    <caption>Both trees fetched and compared, 2026-08-20</caption>
+    <tbody>
+      <tr><th>Buyer tree</th><td class="n">4,507 nodes</td><td>17 departments, including
+        &ldquo;Gifts&rdquo; and &ldquo;Kids &amp; Baby&rdquo;</td></tr>
+      <tr><th>Seller tree</th><td class="n">3,065 nodes</td><td>15 departments</td></tr>
+      <tr><th>Ids in both</th><td class="n">2,149</td><td>identical name and identical
+        full path in all 2,149 cases</td></tr>
+      <tr><th>Buyer only</th><td class="n">2,358</td><td>no equivalent seller category</td></tr>
+      <tr><th>Seller only</th><td class="n">916</td><td>cannot be resolved in the buyer tree</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p>A listing's <code>taxonomy_id</code> is a <strong>seller</strong> id. Of our 600
+  listings, <strong>600</strong> resolved in the seller tree and <strong>550</strong> in the
+  buyer tree; 50 resolved only in the seller tree and none resolved only in the buyer tree.
+  Using the buyer tree would silently drop <strong>8.3%</strong> of every search, and not at
+  random &mdash; 12 of the 17 seller-only categories we saw were under Craft Supplies &amp;
+  Tools, which is exactly the interesting end of the list.</p>
+
+  <p>There is a twist. Etsy's search <em>filter</em> works the other way round: passing
+  <code>taxonomy_id</code> to a search accepts <strong>buyer</strong> ids, and silently
+  ignores seller-only ones. Filtering &ldquo;gloves&rdquo; by a buyer-only id cut it from
+  170,292 matches to 1,176, while three seller-only ids each returned a count identical to
+  no filter at all. So the tool never uses that filter; it reads the results and groups
+  them itself.</p>
+</section>
+
+<section>
+  <h2>What it asks Etsy for</h2>
+  <p>Two public endpoints, an application key, no OAuth and no permissions over anyone's
+  shop. It can only read, and only things already visible to the public.</p>
+  <ul>
+    <li><code>GET /v3/application/seller-taxonomy/nodes</code> &mdash; the category tree,
+    once per run and reused.</li>
+    <li><code>GET /v3/application/listings/active</code> &mdash; the search, capped by Etsy
+    at 100 results a page.</li>
+  </ul>
+  <p>One search costs two requests. Reading a second page finds fewer new categories than
+  the first: for &ldquo;mug&rdquo;, 24 categories in page one, 31 after two pages, 35 after
+  three &mdash; so one page is the default.</p>
+</section>
+
+</main>
+</div>
+<nav><a href="mechanism.html">How it reads</a><a href="nothing-kept.html">What it keeps</a><a href="conditions.html">Conditions</a><a href="questions.html">Questions</a></nav>
+<footer>The term &ldquo;Etsy&rdquo; is a trademark of Etsy, Inc. This application uses the Etsy API but is not endorsed or certified by Etsy, Inc.</footer>
+</body>
+</html>

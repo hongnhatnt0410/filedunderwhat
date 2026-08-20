@@ -1,0 +1,260 @@
+/* filedunderwhat -- written for this app, not adapted from anything.
+   The look is a filing schedule: numbered sections in the margin, square
+   rules, monospace for anything that is a number or a path, and a serif for
+   the reading text. Cool grey ground, one deep teal accent, no cards, no
+   shadows, no rounded corners anywhere. */
+
+:root {
+  --ground: #e9ecee;
+  --sheet: #f7f8f9;
+  --ink: #1b2126;
+  --quiet: #59636b;
+  --rule: #c6ced3;
+  --accent: #0d5852;
+  --accent-soft: #dde8e6;
+  --mono: ui-monospace, "Cascadia Mono", "Consolas", "DejaVu Sans Mono", monospace;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  padding: 0 1.25rem 5rem;
+  background: var(--ground);
+  color: var(--ink);
+  font: 17px/1.62 var(--serif);
+}
+
+/* The sheet: an off-white column with a hard accent edge on the left. */
+.sheet {
+  max-width: 47rem;
+  margin: 0 auto;
+  padding: 2.75rem 2.5rem 3rem;
+  background: var(--sheet);
+  border-left: 4px solid var(--accent);
+  border-bottom: 1px solid var(--rule);
+}
+
+/* ---- masthead ---- */
+
+.masthead {
+  margin: 0 0 2.5rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 2px solid var(--ink);
+}
+
+.wordmark {
+  display: block;
+  font-family: var(--mono);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.wordmark span { color: var(--accent); }
+
+.masthead h1 {
+  margin: 0.55rem 0 0;
+  font-size: 1.72rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.standfirst {
+  margin: 0.5rem 0 0;
+  color: var(--quiet);
+  font-size: 1.02rem;
+}
+
+/* ---- numbered sections ---- */
+
+main { counter-reset: section; }
+
+section { margin: 0 0 2.4rem; }
+
+section > h2 {
+  counter-increment: section;
+  margin: 0 0 0.7rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-size: 0.83rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+section > h2::before {
+  content: counter(section, decimal-leading-zero) " / ";
+  color: var(--quiet);
+  font-weight: 400;
+}
+
+h3 {
+  margin: 1.5rem 0 0.35rem;
+  font-family: var(--mono);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+p { margin: 0 0 0.95rem; }
+
+a { color: var(--accent); text-underline-offset: 2px; }
+a:hover { background: var(--accent-soft); }
+
+ul, ol { margin: 0 0 1rem; padding-left: 1.3rem; }
+li { margin: 0.32rem 0; }
+
+strong { font-weight: 700; }
+
+code, .path, .num {
+  font-family: var(--mono);
+  font-size: 0.87em;
+}
+
+code {
+  background: var(--accent-soft);
+  padding: 0.06em 0.32em;
+}
+
+.path { color: var(--accent); }
+
+/* ---- the measurement table ---- */
+
+.figures {
+  width: 100%;
+  margin: 0.4rem 0 1.2rem;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+
+.figures caption {
+  padding-bottom: 0.45rem;
+  color: var(--quiet);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: left;
+}
+
+.figures th,
+.figures td {
+  padding: 0.42rem 0.7rem 0.42rem 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+.figures th {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+
+.figures td.n {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.wide { overflow-x: auto; }
+
+/* ---- pulled-out statement ---- */
+
+.pull {
+  margin: 1.3rem 0;
+  padding: 0.9rem 1.1rem;
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  font-size: 0.97rem;
+}
+
+.pull p:last-child { margin-bottom: 0; }
+
+/* ---- question list ---- */
+
+.qa { margin: 0; }
+.qa dt {
+  margin: 1.35rem 0 0.3rem;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.qa dd { margin: 0; }
+
+/* ---- terminal sample ---- */
+
+.sample {
+  margin: 0.4rem 0 1.2rem;
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  background: var(--ink);
+  color: #dfe5e8;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  white-space: pre;
+}
+
+.sample b { color: #7fd1c6; font-weight: 400; }
+.sample i { color: #9aa6ad; font-style: normal; }
+
+/* ---- nav + footer, the same on every page ---- */
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  max-width: 47rem;
+  margin: 0 auto;
+  border-left: 4px solid var(--accent);
+  background: var(--sheet);
+}
+
+nav a {
+  flex: 1 1 auto;
+  padding: 0.85rem 1rem;
+  border-top: 1px solid var(--rule);
+  border-right: 1px solid var(--rule);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.045em;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+nav a:last-child { border-right: 0; }
+nav a:hover { background: var(--accent); color: var(--sheet); }
+
+footer {
+  max-width: 47rem;
+  margin: 0 auto;
+  padding: 1.1rem 2.5rem 1.4rem;
+  border-left: 4px solid var(--accent);
+  background: var(--sheet);
+  color: var(--quiet);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 34rem) {
+  body { padding: 0 0 3rem; font-size: 16px; }
+  .sheet { padding: 1.9rem 1.3rem 2.2rem; border-left-width: 3px; }
+  nav, footer { border-left-width: 3px; }
+  nav a { flex: 1 1 45%; }
+  footer { padding: 1rem 1.3rem 1.2rem; }
+}

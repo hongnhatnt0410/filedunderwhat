@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What filedunderwhat keeps</title>
+<meta name="description" content="filedunderwhat stores nothing. No account, no database, no log, no analytics, no cookie. Here is exactly what happens to a search.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sheet">
+
+<header class="masthead">
+  <a class="wordmark" href="mechanism.html">filed<span>under</span>what</a>
+  <h1>What this keeps</h1>
+  <p class="standfirst">Nothing. That is the whole answer, and the rest of this page is
+  only the detail behind it.</p>
+</header>
+
+<main>
+
+<section>
+  <h2>There is nowhere to keep anything</h2>
+  <p>filedunderwhat is a command-line program that runs on your own machine. It has no
+  server of its own, no database, no log file and no account to sign in to. When you run a
+  search it asks Etsy for the category tree and one page of results, counts them in memory,
+  prints the table, and exits. When the process ends, everything it held is gone.</p>
+
+  <div class="pull">
+    <p>There is no step at which a search of yours is written down, and no component that
+    could write one down later. Nothing is kept because there is nowhere to keep it.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Specifically not kept</h2>
+  <ul>
+    <li><strong>Your searches.</strong> The word you typed is put in one request URL and
+    then discarded with the process.</li>
+    <li><strong>The results.</strong> Titles and categories are printed to your terminal and
+    never written to disk.</li>
+    <li><strong>Any identifier for you.</strong> There is no account, no user id, no device
+    id and no session.</li>
+    <li><strong>Cookies and analytics.</strong> There is no browser involved. These pages
+    are plain HTML and one stylesheet, with no scripts, no trackers, no embedded fonts and
+    no third-party requests of any kind.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Your API key</h2>
+  <p>To read live data the program needs an Etsy application key, which you supply in the
+  <code>ETSY_API_KEY</code> environment variable. It is read once at startup, sent to
+  <code>api.etsy.com</code> in the <code>x-api-key</code> header exactly as Etsy requires,
+  and never written anywhere, printed, or sent to anyone else. The key is yours; the program
+  is only holding it for the length of one run.</p>
+  <p>Without a key the program runs on frozen sample data recorded on 20 August 2026 and
+  makes no network connection at all.</p>
+</section>
+
+<section>
+  <h2>What Etsy sees</h2>
+  <p>Two ordinary API requests per search, from your machine, carrying your application key
+  and the word you searched for. Etsy's own privacy terms govern what they do with that;
+  this program cannot see it and does not add to it. It holds no OAuth token and no
+  permission over any shop, so there is nothing it could read about a member even if it
+  tried.</p>
+</section>
+
+<section>
+  <h2>The people in the results</h2>
+  <p>The output names real listings by real sellers, because a category on its own tells you
+  nothing about whether the thing is what you wanted. Those titles are public, they are
+  reproduced exactly as written, and they are not stored, ranked, scored or passed on. No
+  shop name, seller name, price, review or sales figure is read or shown, and the program
+  offers no opinion about any listing it prints.</p>
+</section>
+
+</main>
+</div>
+<nav><a href="mechanism.html">How it reads</a><a href="nothing-kept.html">What it keeps</a><a href="conditions.html">Conditions</a><a href="questions.html">Questions</a></nav>
+<footer>The term &ldquo;Etsy&rdquo; is a trademark of Etsy, Inc. This application uses the Etsy API but is not endorsed or certified by Etsy, Inc.</footer>
+</body>
+</html>
